@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+  <title id="title">EventFlow 大型活动智能票务与观演服务平台成品架构图</title>
+  <desc id="desc">白色背景的 EventFlow 分层架构：观演用户通过 Streamlit 会话进入主控编排器，主控调用票务、天气和订单三个 A2A Agent，Agent 通过 MCP 工具访问 MySQL，并包含确认门禁、用户归属、幂等与事务控制。</desc>
+
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="headerWash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="60%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fff7ed"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0891b2"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+      .main-title { fill: #0f172a; font-size: 33px; font-weight: 700; letter-spacing: 0.4px; }
+      .subtitle { fill: #64748b; font-size: 14.5px; }
+      .layer-label { fill: #64748b; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+      .card-title { fill: #0f172a; font-size: 17px; font-weight: 700; }
+      .card-text { fill: #475569; font-size: 12.5px; }
+      .card-small { fill: #64748b; font-size: 11.5px; }
+      .pill { fill: #334155; font-size: 10.5px; font-weight: 600; }
+      .flow { fill: #64748b; font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; }
+      .footer { fill: #64748b; font-size: 11.5px; }
+      .num { fill: #ffffff; font-size: 10px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="920" fill="#ffffff"/>
+  <rect x="0" y="0" width="1600" height="119" fill="url(#headerWash)"/>
+  <rect x="0" y="118" width="1600" height="1" fill="#e2e8f0"/>
+  <circle cx="1472" cy="46" r="118" fill="#dbeafe" opacity="0.42"/>
+  <circle cx="65" cy="700" r="190" fill="#ecfeff" opacity="0.55"/>
+
+  <rect x="56" y="39" width="8" height="57" rx="4" fill="url(#brand)"/>
+  <text x="84" y="68" class="main-title">EventFlow · 大型活动智能票务与观演服务平台</text>
+  <text x="86" y="95" class="subtitle">活动发现 → 余票查询 → 场馆天气 → 选票预订 → 订单查询 / 取消</text>
+
+  <g transform="translate(1181 43)">
+    <rect width="170" height="32" rx="16" fill="#eff6ff" stroke="#bfdbfe"/>
+    <circle cx="18" cy="16" r="4" fill="#2563eb"/>
+    <text x="31" y="20" class="pill" fill="#1d4ed8">A2A 多 Agent 协作</text>
+  </g>
+  <g transform="translate(1361 43)">
+    <rect width="168" height="32" rx="16" fill="#ecfeff" stroke="#a5f3fc"/>
+    <circle cx="18" cy="16" r="4" fill="#0891b2"/>
+    <text x="31" y="20" class="pill" fill="#0e7490">MCP 参数化工具</text>
+  </g>
+
+  <!-- Interaction layer -->
+  <text x="54" y="162" class="layer-label">交互层</text>
+  <line x1="154" y1="151" x2="1492" y2="151" stroke="#e2e8f0"/>
+
+  <g filter="url(#soft)">
+    <rect x="154" y="126" width="230" height="84" rx="14" fill="#f0f9ff" stroke="#bae6fd"/>
+    <circle cx="184" cy="156" r="13" fill="#dbeafe"/>
+    <path d="M178 155a6 6 0 1 0 12 0a6 6 0 1 0-12 0M176 173c1-7 15-7 17 0" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="208" y="158" class="card-title">观演用户</text>
+    <text x="178" y="185" class="card-small">查活动 · 查天气 · 订票 · 查订单</text>
+
+    <rect x="417" y="126" width="655" height="84" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="417" y="126" width="6" height="84" rx="3" fill="#2563eb"/>
+    <text x="443" y="156" class="card-title">Streamlit 智能对话界面</text>
+    <text x="443" y="179" class="card-text">自然语言输入 · 多轮对话 · Agent Card · 订单摘要与确认</text>
+    <rect x="443" y="187" width="600" height="15" rx="7" fill="#eff6ff"/>
+    <text x="452" y="198" class="card-small" fill="#1e40af">st.session_state：user_id · messages · candidates · order_draft</text>
+
+    <rect x="1105" y="126" width="388" height="84" rx="14" fill="#faf5ff" stroke="#e9d5ff"/>
+    <text x="1129" y="156" class="card-title">平台运营数据</text>
+    <text x="1129" y="179" class="card-text">活动 / 场次 / 票档 / 库存 / 天气</text>
+    <text x="1129" y="198" class="card-small">本期使用 SQL 或导入脚本维护，不建设后台</text>
+  </g>
+
+  <!-- Orchestration layer -->
+  <text x="54" y="312" class="layer-label">编排层</text>
+  <line x1="154" y1="301" x2="1492" y2="301" stroke="#e2e8f0"/>
+
+  <rect x="265" y="245" width="775" height="143" rx="17" fill="#eff6ff" stroke="#93c5fd" filter="url(#shadow)"/>
+  <rect x="265" y="245" width="775" height="39" rx="17" fill="#2563eb"/>
+  <rect x="265" y="270" width="775" height="14" fill="#2563eb"/>
+  <text x="289" y="271" class="card-title" fill="#ffffff" font-size="18">主控 Orchestrator</text>
+  <text x="746" y="269" class="card-small" fill="#dbeafe">只负责理解、编排和汇总</text>
+  <text x="290" y="306" class="card-text" fill="#334155">意图识别 · 上下文改写 · A2A 路由 · 订单草稿补全 · 部分成功结果汇总</text>
+  <g transform="translate(290 322)">
+    <rect width="162" height="38" rx="9" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="13" y="24" class="card-small" fill="#1d4ed8">单意图 / 组合意图</text>
+    <rect x="175" width="174" height="38" rx="9" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="188" y="24" class="card-small" fill="#1d4ed8">多轮参数补全 / 追问</text>
+    <rect x="362" width="174" height="38" rx="9" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="375" y="24" class="card-small" fill="#c2410c">下单 / 取消确认门禁</text>
+    <rect x="549" width="198" height="38" rx="9" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="562" y="24" class="card-small" fill="#0f766e">部分成功 / 降级汇总</text>
+  </g>
+
+  <rect x="1105" y="245" width="388" height="143" rx="16" fill="#faf5ff" stroke="#d8b4fe" filter="url(#shadow)"/>
+  <circle cx="1138" cy="277" r="17" fill="#ede9fe"/>
+  <text x="1132" y="283" fill="#7c3aed" font-size="15" font-weight="700">AI</text>
+  <text x="1165" y="275" class="card-title">LLM 模型服务</text>
+  <text x="1130" y="306" class="card-text">OpenAI 兼容接口</text>
+  <text x="1130" y="330" class="card-small">意图 JSON · 查询改写 · 回答总结</text>
+  <rect x="1129" y="345" width="340" height="27" rx="8" fill="#f3e8ff"/>
+  <text x="1142" y="363" class="card-small" fill="#6b21a8">只参与理解与表达，不直接访问 MySQL</text>
+
+  <!-- Agent layer -->
+  <text x="54" y="459" class="layer-label">Agent 层</text>
+  <line x1="154" y1="448" x2="1492" y2="448" stroke="#e2e8f0"/>
+  <rect x="731" y="405" width="118" height="24" rx="12" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="757" y="421" class="flow" fill="#4f46e5">A2A TASK</text>
+
+  <g filter="url(#soft)">
+    <rect x="154" y="458" width="397" height="112" rx="15" fill="#ffffff" stroke="#93c5fd"/>
+    <rect x="154" y="458" width="6" height="112" rx="3" fill="#2563eb"/>
+    <circle cx="187" cy="489" r="18" fill="#dbeafe"/>
+    <text x="181" y="495" fill="#1d4ed8" font-size="16" font-weight="700">票</text>
+    <text x="217" y="486" class="card-title">TicketQueryAgent</text>
+    <text x="181" y="516" class="card-text">按城市、日期、活动、票档查询</text>
+    <text x="181" y="538" class="card-small">活动候选 · 场次 · 价格 · 剩余票数</text>
+    <rect x="181" y="548" width="105" height="15" rx="7" fill="#eff6ff"/>
+    <text x="191" y="559" class="pill" fill="#2563eb" font-size="9.5">A2A · 5006</text>
+
+    <rect x="602" y="458" width="396" height="112" rx="15" fill="#ffffff" stroke="#5eead4"/>
+    <rect x="602" y="458" width="6" height="112" rx="3" fill="#0f766e"/>
+    <circle cx="635" cy="489" r="18" fill="#ccfbf1"/>
+    <text x="629" y="495" fill="#0f766e" font-size="16" font-weight="700">天</text>
+    <text x="665" y="486" class="card-title">WeatherQueryAgent</text>
+    <text x="629" y="516" class="card-text">查询场馆城市与演出日期天气</text>
+    <text x="629" y="538" class="card-small">天气 · 温度 · 降水 · 观演提示</text>
+    <rect x="629" y="548" width="105" height="15" rx="7" fill="#f0fdfa"/>
+    <text x="639" y="559" class="pill" fill="#0f766e" font-size="9.5">A2A · 5005</text>
+
+    <rect x="1049" y="458" width="396" height="112" rx="15" fill="#ffffff" stroke="#fdba74"/>
+    <rect x="1049" y="458" width="6" height="112" rx="3" fill="#ea580c"/>
+    <circle cx="1082" cy="489" r="18" fill="#ffedd5"/>
+    <text x="1076" y="495" fill="#c2410c" font-size="16" font-weight="700">订</text>
+    <text x="1112" y="486" class="card-title">TicketOrderAgent</text>
+    <text x="1076" y="516" class="card-text">下单 · 查单 · 取消订单</text>
+    <text x="1076" y="538" class="card-small">用户归属 · 参数校验 · 幂等执行</text>
+    <rect x="1076" y="548" width="105" height="15" rx="7" fill="#fff7ed"/>
+    <text x="1086" y="559" class="pill" fill="#c2410c" font-size="9.5">A2A · 5007</text>
+  </g>
+
+  <!-- MCP layer -->
+  <text x="54" y="626" class="layer-label">工具层</text>
+  <line x1="154" y1="615" x2="1492" y2="615" stroke="#e2e8f0"/>
+  <rect x="731" y="573" width="118" height="24" rx="12" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="758" y="589" class="flow" fill="#0e7490">MCP CALL</text>
+
+  <g filter="url(#soft)">
+    <rect x="154" y="625" width="397" height="105" rx="15" fill="#f8fbff" stroke="#bfdbfe"/>
+    <text x="179" y="655" class="card-title">Ticket MCP</text>
+    <text x="179" y="679" class="card-text">search_events · search_tickets</text>
+    <text x="179" y="703" class="card-small">参数化只读查询，不接受任意 SQL</text>
+
+    <rect x="602" y="625" width="396" height="105" rx="15" fill="#f7fffd" stroke="#99f6e4"/>
+    <text x="627" y="655" class="card-title">Weather MCP</text>
+    <text x="627" y="679" class="card-text">query_weather(city, date)</text>
+    <text x="627" y="703" class="card-small">无数据 / 超时时返回明确状态</text>
+
+    <rect x="1049" y="625" width="396" height="105" rx="15" fill="#fffaf5" stroke="#fed7aa"/>
+    <text x="1074" y="655" class="card-title">Order MCP</text>
+    <text x="1074" y="679" class="card-text">create · get · cancel order</text>
+    <text x="1074" y="703" class="card-small">事务 · 行锁 · 幂等键 · 用户归属 · 状态机</text>
+  </g>
+
+  <!-- Data layer -->
+  <text x="54" y="796" class="layer-label">数据层</text>
+  <line x1="154" y1="785" x2="1492" y2="785" stroke="#e2e8f0"/>
+
+  <rect x="390" y="773" width="812" height="76" rx="14" fill="#f8fafc" stroke="#94a3b8" filter="url(#soft)"/>
+  <text x="416" y="803" class="card-title">MySQL · EventFlow 业务数据库</text>
+  <text x="416" y="827" class="card-text">users · events · performances · ticket_types · orders · weather_data</text>
+  <rect x="1046" y="788" width="139" height="43" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1060" y="804" class="card-small">订单状态机</text>
+  <text x="1060" y="821" class="card-small">唯一幂等键</text>
+
+  <rect x="1225" y="773" width="267" height="76" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="1248" y="803" class="card-title">天气采集任务</text>
+  <text x="1248" y="827" class="card-small">定时更新天气数据与更新时间</text>
+
+  <!-- Flow arrows -->
+  <line x1="384" y1="168" x2="415" y2="168" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <line x1="745" y1="210" x2="674" y2="242" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <line x1="1090" y1="315" x2="1104" y2="315" stroke="#7c3aed" stroke-width="1.7" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
+  <text x="1105" y="228" class="flow">PROMPT / RESPONSE</text>
+
+  <path d="M642 388V441" fill="none" stroke="#4f46e5" stroke-width="1.7" marker-end="url(#arrowBlue)"/>
+  <path d="M352 462V388H610V405" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <path d="M1247 462V388H677V405" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <line x1="352" y1="570" x2="352" y2="622" stroke="#0891b2" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <line x1="800" y1="570" x2="800" y2="622" stroke="#0891b2" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <line x1="1247" y1="570" x2="1247" y2="622" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrowOrange)"/>
+
+  <line x1="352" y1="730" x2="500" y2="770" stroke="#0891b2" stroke-width="1.7" marker-end="url(#arrowTeal)"/>
+  <line x1="800" y1="730" x2="800" y2="770" stroke="#0891b2" stroke-width="1.7" marker-end="url(#arrowTeal)"/>
+  <line x1="1247" y1="730" x2="1100" y2="770" stroke="#ea580c" stroke-width="1.7" marker-end="url(#arrowOrange)"/>
+
+  <path d="M1358 209V770" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 5" marker-end="url(#arrowSlate)"/>
+
+  <!-- Flow numbers -->
+  <g transform="translate(394 159)">
+    <circle cx="8" cy="8" r="8" fill="#2563eb"/><text x="5.5" y="11.5" class="num">1</text>
+  </g>
+  <g transform="translate(683 224)">
+    <circle cx="8" cy="8" r="8" fill="#4f46e5"/><text x="5.5" y="11.5" class="num">2</text>
+  </g>
+  <g transform="translate(343 581)">
+    <circle cx="8" cy="8" r="8" fill="#0891b2"/><text x="5.5" y="11.5" class="num">3</text>
+  </g>
+  <g transform="translate(493 741)">
+    <circle cx="8" cy="8" r="8" fill="#0f766e"/><text x="5.5" y="11.5" class="num">4</text>
+  </g>
+  <g transform="translate(1282 480)">
+    <circle cx="8" cy="8" r="8" fill="#ea580c"/><text x="5.5" y="11.5" class="num">5</text>
+  </g>
+
+  <!-- Footer constraints -->
+  <rect x="154" y="857" width="1338" height="1" fill="#e2e8f0"/>
+  <text x="154" y="880" class="footer" font-weight="700" fill="#334155">关键约束</text>
+  <text x="242" y="880" class="footer">查询可自动执行</text>
+  <text x="382" y="880" class="footer">下单 / 取消二次确认</text>
+  <text x="574" y="880" class="footer">MCP 参数化工具</text>
+  <text x="738" y="880" class="footer">余票行锁 + 事务</text>
+  <text x="892" y="880" class="footer">幂等键防重复订单</text>
+  <text x="1062" y="880" class="footer">用户归属校验</text>
+  <text x="1195" y="880" class="footer">Trace 贯穿全链路</text>
+  <text x="1438" y="880" class="footer" font-weight="700">v2.0</text>
+
+  <!-- Legend -->
+  <g transform="translate(1080 97)">
+    <circle cx="6" cy="7" r="4" fill="#2563eb"/>
+    <text x="16" y="11" class="card-small">用户 / 交互</text>
+    <circle cx="112" cy="7" r="4" fill="#7c3aed"/>
+    <text x="122" y="11" class="card-small">编排 / 模型</text>
+    <circle cx="215" cy="7" r="4" fill="#0f766e"/>
+    <text x="225" y="11" class="card-small">Agent / 工具</text>
+    <circle cx="325" cy="7" r="4" fill="#ea580c"/>
+    <text x="335" y="11" class="card-small">订单写入</text>
+  </g>
+</svg>

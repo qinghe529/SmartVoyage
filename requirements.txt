@@ -1,0 +1,10 @@
+streamlit
+python-a2a
+langchain
+langchain-openai
+langchain-mcp-adapters
+mcp
+mysql-connector-python
+python-dotenv
+pytz
+requests
